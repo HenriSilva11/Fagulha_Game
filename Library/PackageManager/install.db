@@ -1,0 +1,52 @@
+{
+  "packages": {
+    "com.unity.ide.rider": {
+      "fingerprint": "d0848de07c735ccde4059855145d4f9d09f0163b"
+    },
+    "com.unity.ide.visualstudio": {
+      "fingerprint": "42af3a235209974579e5d38b6839611458b5a0dd"
+    },
+    "com.unity.modules.ai": {},
+    "com.unity.modules.adaptiveperformance": {},
+    "com.unity.modules.androidjni": {},
+    "com.unity.modules.audio": {},
+    "com.unity.modules.director": {},
+    "com.unity.modules.assetbundle": {},
+    "com.unity.modules.cloth": {},
+    "com.unity.modules.animation": {},
+    "com.unity.modules.imageconversion": {},
+    "com.unity.modules.localizationruntime": {},
+    "com.unity.modules.physics": {},
+    "com.unity.modules.imgui": {},
+    "com.unity.modules.particlesystem": {},
+    "com.unity.modules.physicscore2d": {},
+    "com.unity.modules.accessibility": {},
+    "com.unity.modules.jsonserialize": {},
+    "com.unity.modules.screencapture": {},
+    "com.unity.modules.physics2d": {},
+    "com.unity.modules.smartstrings": {},
+    "com.unity.modules.spritemask": {},
+    "com.unity.modules.terrainphysics": {},
+    "com.unity.modules.terrain": {},
+    "com.unity.modules.tilemap": {},
+    "com.unity.modules.ui": {},
+    "com.unity.modules.timelinefoundation": {},
+    "com.unity.modules.tetgen": {},
+    "com.unity.modules.uielements": {},
+    "com.unity.modules.unitywebrequest": {},
+    "com.unity.modules.umbra": {},
+    "com.unity.modules.unitywebrequestaudio": {},
+    "com.unity.modules.unitywebrequestassetbundle": {},
+    "com.unity.modules.unityanalytics": {},
+    "com.unity.modules.unitywebrequesttexture": {},
+    "com.unity.modules.unitywebrequestwww": {},
+    "com.unity.modules.vectorgraphics": {},
+    "com.unity.modules.video": {},
+    "com.unity.modules.vehicles": {},
+    "com.unity.modules.xr": {},
+    "com.unity.modules.wind": {},
+    "com.unity.modules.hierarchycore": {},
+    "com.unity.modules.subsystems": {}
+  },
+  "schemaVersion": 1
+}
