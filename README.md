@@ -17,4 +17,6 @@ Setas/A e D: andar. Shift esquerdo: correr. Espaço: pular. Setas/W e S: escalar
 Personagens, inimigos e cenário: Pixel Platformer, de Kenney (www.kenney.nl), licença CC0. Sol e colinas: originais; música e efeitos gerados pelo código, sem assets de terceiros.
 
 ## Prints
-Adicione aqui as capturas das três fases.
+![Fase1](image-3.png)
+![Fase2](image-4.png)
+![Fase3](image-5.png)
