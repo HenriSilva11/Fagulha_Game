@@ -4,6 +4,21 @@ using UnityEngine;
 public class Game : MonoBehaviour
 {
     // # chão  H escada  C cristal  ^ espinho  E inimigo  P início  D porta
+    float trocaInicio = -9; System.Action noMeio; string legenda;
+
+    void Transicao(string texto, System.Action acao)
+    {
+        legenda = texto; noMeio = acao; trocaInicio = Time.time; rb.simulated = false;
+    }
+
+    // chamado com a tela coberta
+    void Reposicionar()
+    {
+        rb.simulated = false;
+        rb.transform.position = inicio;
+        cam.transform.position = new Vector3(Mathf.Max(inicio.x, 7), 3, -10);
+    }
+
     static readonly string[][] Fases = {
         new[] {
         "                                    ",
@@ -135,6 +150,13 @@ public class Game : MonoBehaviour
     void Update()
     {
         if (fim) { if (Input.GetKeyDown(KeyCode.R)) Novo(); return; }
+        float t = Time.time - trocaInicio;
+        if (t < 1.2f)
+        {
+            if (t >= .6f && noMeio != null) { var acao = noMeio; noMeio = null; acao(); }
+            return;
+        }
+        if (!rb.simulated) { rb.simulated = true; rb.linearVelocity = Vector2.zero; pedido = 0; return; }
         Vector2 p = rb.position;
         float h = Input.GetAxisRaw("Horizontal"), v = Input.GetAxisRaw("Vertical");
         float vel = Input.GetKey(KeyCode.LeftShift) ? 7 : 4;
@@ -191,7 +213,8 @@ public class Game : MonoBehaviour
         if (Vector2.Distance(p, porta) < .7f)
         {
             sfx.PlayOneShot(somPorta); pontos += 500;
-            if (fase == Fases.Length - 1) Acabar(); else { fase++; Carregar(); }
+            if (fase == Fases.Length - 1) Acabar();
+            else Transicao($"FASE {fase + 2}", () => { fase++; Carregar(); Reposicionar(); });
         }
     }
 
@@ -206,7 +229,7 @@ public class Game : MonoBehaviour
     {
         sfx.PlayOneShot(somDano); imune = Time.time + 1.5f; tremeVida = Time.time + .5f;
         if (--vidas <= 0) Acabar();
-        else { rb.position = inicio; rb.transform.position = inicio; rb.linearVelocity = Vector2.zero; }
+        else Transicao(inicio == checkpoint && bandeira ? "Voltando ao checkpoint" : "Tente de novo!", Reposicionar);
     }
 
     void Acabar() { fim = true; rb.simulated = false; }
@@ -272,6 +295,18 @@ public class Game : MonoBehaviour
             Painel(new Rect(largura / 2 - 260, 260, 520, 180), vidas > 0 ? new Color(1, .75f, .25f) : new Color(.9f, .4f, .45f));
             Texto(new Rect(largura / 2 - 260, 280, 520, 70), vidas > 0 ? "VOCÊ VENCEU!" : "FIM DE JOGO", 46);
             Texto(new Rect(largura / 2 - 260, 360, 520, 50), $"{pontos} pontos  -  R para jogar de novo", 24);
+        }
+
+        float t = Time.time - trocaInicio;
+        if (t < 1.2f)
+        {
+            float fecha = Mathf.SmoothStep(0, 1, (.6f - Mathf.Abs(t - .6f)) / .4f);
+            float meia = largura / 2 * fecha;
+            GUI.color = Escuro;
+            GUI.DrawTexture(new Rect(0, 0, meia, 720), Texture2D.whiteTexture);
+            GUI.DrawTexture(new Rect(largura - meia, 0, meia + 1, 720), Texture2D.whiteTexture);
+            GUI.color = Color.white;
+            if (fecha > .95f) Texto(new Rect(0, 320, largura, 80), legenda, 48);
         }
     }
 
